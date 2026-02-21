@@ -1,0 +1,40 @@
+{
+    "manifest_version": 3,
+    "name": "PhishLens - AI Email Threat Intelligence",
+    "version": "1.0.0",
+    "description": "AI-powered email security analysis with real-time threat detection",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://mail.google.com/*",
+        "http://127.0.0.1:8000/*",
+        "https://yopmail.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://mail.google.com/*",
+                "https://yopmail.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "PhishLens - AI Email Threat Intelligence"
+    },
+    "icons": {
+        "16": "images/icon-16.png",
+        "48": "images/icon-48.png",
+        "128": "images/icon-128.png"
+    }
+}

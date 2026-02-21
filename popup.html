@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Threat Intelligence</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>PhishLens - AI Email Threat Intelligence</h1>
+        <p>Real-time threat analysis for you're email</p>
+      </div>
+
+      <div id="auth-section" class="section">
+        <h2>Login</h2>
+        <input
+          type="text"
+          id="username"
+          placeholder="Username"
+          class="input-field"
+        />
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          class="input-field"
+        />
+        <button id="login-btn" class="btn btn-primary">Login</button>
+        <p class="toggle-text">
+          Don't have an account? <a href="#" id="toggle-register">Register</a>
+        </p>
+
+        <input
+          type="text"
+          id="register-username"
+          placeholder="Username"
+          class="input-field hidden"
+        />
+        <input
+          type="email"
+          id="register-email"
+          placeholder="Email"
+          class="input-field hidden"
+        />
+        <input
+          type="password"
+          id="register-password"
+          placeholder="Password"
+          class="input-field hidden"
+        />
+        <button id="register-btn" class="btn btn-primary hidden">
+          Register
+        </button>
+        <p class="toggle-text hidden" id="login-text">
+          Already have an account? <a href="#" id="toggle-login">Login</a>
+        </p>
+      </div>
+
+      <div id="dashboard-section" class="section hidden">
+        <div class="user-info">
+          <h2>Welcome, <span id="user-name">User</span>!</h2>
+          <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Emails Analyzed</div>
+          </div>
+          <div class="stat-card safe">
+            <div class="stat-value" id="stat-safe">0</div>
+            <div class="stat-label">Safe</div>
+          </div>
+          <div class="stat-card suspicious">
+            <div class="stat-value" id="stat-suspicious">0</div>
+            <div class="stat-label">Suspicious</div>
+          </div>
+          <div class="stat-card high-risk">
+            <div class="stat-value" id="stat-high-risk">0</div>
+            <div class="stat-label">High Risk</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <p>✅ Extension is active and monitoring Gmail</p>
+          <p>🔄 Refresh Gmail to see threat analysis on new emails</p>
+        </div>
+
+        <button id="refresh-stats" class="btn btn-primary">
+          Refresh Stats
+        </button>
+      </div>
+
+      <div id="error-message" class="error hidden"></div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
