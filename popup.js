@@ -46,9 +46,9 @@ document.getElementById("toggle-login").addEventListener("click", (e) => {
 });
 
 passwordInput.addEventListener("keypress", (e) => {
-	if (e.key === "Enter") {
-		loginBtn.click();
-	}
+  if (e.key === "Enter") {
+    loginBtn.click();
+  }
 });
 
 // Login function
@@ -62,7 +62,6 @@ loginBtn.addEventListener("click", async () => {
   }
 
   try {
-
     const response = await fetch(`${API_BASE_URL}/login`, {
       method: "POST",
       headers: {
@@ -70,7 +69,7 @@ loginBtn.addEventListener("click", async () => {
       },
       body: JSON.stringify({
         username: username,
-        password: password
+        password: password,
       }),
     });
 
@@ -81,13 +80,21 @@ loginBtn.addEventListener("click", async () => {
       return;
     }
 
-    // Save token and username
-    await chrome.storage.local.set({
-      token: data.access_token,
-      username: username,
+    // Before saving token and proceeding, ask for user consent
+    const token = data.access_token;
+    showConsentModal().then(async (consented) => {
+      if (consented) {
+        await chrome.storage.local.set({
+          token: token,
+          username: username,
+          consent: true,
+        });
+        showDashboard(username);
+      } else {
+        // User cancelled: do nothing (no token saved, no backend calls)
+        showError("Consent required to enable email processing");
+      }
     });
-
-    showDashboard(username);
   } catch (error) {
     showError(`Error: ${error.message}`);
   }
@@ -221,3 +228,33 @@ function clearError() {
 
 // Initialize
 checkAuth();
+
+// Consent modal helpers
+function showConsentModal() {
+  return new Promise((resolve) => {
+    const modal = document.getElementById("consent-modal");
+    const acceptBtn = document.getElementById("consent-accept");
+    const cancelBtn = document.getElementById("consent-cancel");
+
+    modal.classList.remove("hidden");
+
+    function cleanup() {
+      modal.classList.add("hidden");
+      acceptBtn.removeEventListener("click", onAccept);
+      cancelBtn.removeEventListener("click", onCancel);
+    }
+
+    function onAccept() {
+      cleanup();
+      resolve(true);
+    }
+
+    function onCancel() {
+      cleanup();
+      resolve(false);
+    }
+
+    acceptBtn.addEventListener("click", onAccept);
+    cancelBtn.addEventListener("click", onCancel);
+  });
+}

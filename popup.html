@@ -58,6 +58,24 @@
         </p>
       </div>
 
+      <!-- Consent Modal -->
+      <div id="consent-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Consent to Read Emails</h3>
+          <p>
+            PhishLens will read your email content and send it to the backend
+            service for threat analysis. No emails will be sent without your
+            explicit approval. Do you consent to this?
+          </p>
+          <div class="modal-actions">
+            <button id="consent-accept" class="btn btn-primary">Accept</button>
+            <button id="consent-cancel" class="btn btn-secondary">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div id="dashboard-section" class="section hidden">
         <div class="user-info">
           <h2>Welcome, <span id="user-name">User</span>!</h2>
